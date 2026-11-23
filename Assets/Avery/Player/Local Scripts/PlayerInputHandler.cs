@@ -110,6 +110,18 @@ namespace FishSlop
             if (interaction != null) interaction.DoInteract();
         }
 
+        public void OnPrimary(InputValue value)
+        {
+            if (!isOwned || !value.isPressed) return;
+            interaction.DoPrimary();
+        }
+
+        public void OnSecondary(InputValue value)
+        {
+            if (!isOwned || !value.isPressed) return;
+            interaction.DoSecondary();
+        }
+
         public void OnDebugToggle(InputValue value)
         {
             if (!isOwned || !value.isPressed) return;

@@ -19,9 +19,9 @@ namespace FishSlop
             }
         }
 
-        public void ShowInteractableText(string text)
+        public void ShowInteractableText(string text, InteractionModes mode)
         {
-            InteractableText.text = text;
+            InteractableText.text = mode.ToString() + " " + text;
             InteractableText.gameObject.SetActive(true);
         }
 

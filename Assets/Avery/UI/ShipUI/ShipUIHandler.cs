@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,6 +9,7 @@ namespace FishSlop
         public static ShipUIHandler Instance { get; private set; }
 
         [SerializeField] private Slider healthBar;
+        [SerializeField] private TextMeshProUGUI healthText;
 
         private void Awake()
         {
@@ -30,6 +32,8 @@ namespace FishSlop
         {
             healthBar.maxValue = maxHealth;
             healthBar.value = currentHealth;
+            float healthPercentage = (currentHealth / maxHealth) * 100f;
+            healthText.text = $"{Mathf.Round(healthPercentage * 10f) / 10f}%";
         }
     }
 }

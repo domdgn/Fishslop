@@ -5,7 +5,10 @@ namespace FishSlop
 {
     public class TemplateInteractable : MonoBehaviour, IInteractable
     {
-        public string interactionText = "{INTERACT} Interactable";
+        public string interactionText = "Interactable";
+
+        [SerializeField] private InteractionModes interactionMode = InteractionModes.Toggle;
+        public InteractionModes GetInteractionMode() => interactionMode;
         public void OnInteractEnd(Transform interactor)
         {
             throw new System.NotImplementedException();
@@ -46,6 +49,16 @@ namespace FishSlop
         void Update()
         {
 
+        }
+
+        public void OnPrimaryInteract(Transform interactor)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void OnSecondaryInteract(Transform interactor)
+        {
+            throw new System.NotImplementedException();
         }
     }
 }

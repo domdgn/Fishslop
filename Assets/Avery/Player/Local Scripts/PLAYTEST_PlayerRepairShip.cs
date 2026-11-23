@@ -35,7 +35,7 @@ public class PLAYTEST_PlayerRepairShip : NetworkBehaviour
         if (sH.currentHealth < sH.maxHealth)
         {
             canAttemptRepair = true;
-            InteractableUIHandler.Instance.ShowInteractableText($"[E] Repair Ship ({ro.repairAmount})");
+            InteractableUIHandler.Instance.ShowInteractableText($"Repair Ship (+{Mathf.Round(1000f * (ro.repairAmount / sH.maxHealth)) / 10f}%", InteractionModes.Use);
         }
         else
         {

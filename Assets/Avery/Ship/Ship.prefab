@@ -414,8 +414,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.49, y: 4.29, z: 3.3}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 2.4471798, y: 5.5926285, z: 2.8878136}
+  m_Center: {x: -0.06147798, y: -0.65131253, z: 0.20609348}
 --- !u!114 &3290121524303446805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -447,6 +447,7 @@ MonoBehaviour:
   onInteractEnd:
     m_PersistentCalls:
       m_Calls: []
+  interactionMode: 5
 --- !u!1 &3596874347352122735
 GameObject:
   m_ObjectHideFlags: 0
@@ -531,8 +532,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.86797464, y: 4.0753555, z: 1.7594211}
-  m_Center: {x: 0.0589873, y: -0.22767767, z: -0.14971034}
+  m_Size: {x: 0.86797464, y: 3.5648518, z: 1.7594211}
+  m_Center: {x: 0.0589873, y: 0.027574223, z: -0.14971034}
 --- !u!114 &6416382837147279733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -556,7 +557,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5139957261796300562}
   m_Layer: 7
-  m_Name: GameObject
+  m_Name: Pivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -659,34 +660,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8852495328493534508}
     m_Modifications:
-    - target: {fileID: 3106801009281164221, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      propertyPath: m_Size.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3106801009281164221, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      propertyPath: m_Size.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3106801009281164221, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      propertyPath: m_Size.z
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3106801009281164221, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8219413304955799849, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.3333328
-      objectReference: {fileID: 0}
-    - target: {fileID: 8219413304955799849, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.3333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 8219413304955799849, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.3333328
-      objectReference: {fileID: 0}
+    - target: {fileID: 6639282249586335248, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
+      propertyPath: sailHandler
+      value: 
+      objectReference: {fileID: 6757018204344264483}
     - target: {fileID: 8219413304955799849, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.57
@@ -734,35 +711,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8971995922715268662, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2649034844613434734}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
 --- !u!4 &3610298563118913347 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8219413304955799849, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
   m_PrefabInstance: {fileID: 4614891852813622890}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &4362173234590681180 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8971995922715268662, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-  m_PrefabInstance: {fileID: 4614891852813622890}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2649034844613434734
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4362173234590681180}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd9129e0a034610428f28dc3a686fccd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Halyard
-  interactionText: '[E] Lower/Raise the sail'
-  sailHandler: {fileID: 6757018204344264483}
 --- !u!1001 &5272390042175981826
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -774,18 +729,6 @@ PrefabInstance:
     - target: {fileID: 8524002012393782107, guid: 0f609080427d4194c96f736c7c38cd15, type: 3}
       propertyPath: m_Name
       value: Wheel
-      objectReference: {fileID: 0}
-    - target: {fileID: 8649939454890698240, guid: 0f609080427d4194c96f736c7c38cd15, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.3333328
-      objectReference: {fileID: 0}
-    - target: {fileID: 8649939454890698240, guid: 0f609080427d4194c96f736c7c38cd15, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.3333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 8649939454890698240, guid: 0f609080427d4194c96f736c7c38cd15, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.3333328
       objectReference: {fileID: 0}
     - target: {fileID: 8649939454890698240, guid: 0f609080427d4194c96f736c7c38cd15, type: 3}
       propertyPath: m_LocalPosition.x
@@ -830,34 +773,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8524002012393782107, guid: 0f609080427d4194c96f736c7c38cd15, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4301897815287776002}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0f609080427d4194c96f736c7c38cd15, type: 3}
 --- !u!4 &3540261233793019650 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8649939454890698240, guid: 0f609080427d4194c96f736c7c38cd15, type: 3}
   m_PrefabInstance: {fileID: 5272390042175981826}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &4566681238249075289 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8524002012393782107, guid: 0f609080427d4194c96f736c7c38cd15, type: 3}
-  m_PrefabInstance: {fileID: 5272390042175981826}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4301897815287776002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4566681238249075289}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f762eaaee29063d47b560f9a4e8edab0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShipWheel
-  interactionText: '[E] Helm ship'
 --- !u!1001 &5629804889118775612
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1291,34 +1213,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8852495328493534508}
     m_Modifications:
-    - target: {fileID: 3106801009281164221, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      propertyPath: m_Size.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3106801009281164221, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      propertyPath: m_Size.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3106801009281164221, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      propertyPath: m_Size.z
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3106801009281164221, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8219413304955799849, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.3333328
-      objectReference: {fileID: 0}
-    - target: {fileID: 8219413304955799849, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.3333334
-      objectReference: {fileID: 0}
-    - target: {fileID: 8219413304955799849, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.3333328
-      objectReference: {fileID: 0}
+    - target: {fileID: 6639282249586335248, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
+      propertyPath: sailHandler
+      value: 
+      objectReference: {fileID: 6757018204344264483}
     - target: {fileID: 8219413304955799849, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.61
@@ -1366,30 +1264,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8971995922715268662, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 9096548385034005408}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
---- !u!1 &2770912824113192983 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8971995922715268662, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}
-  m_PrefabInstance: {fileID: 6554615740763551265}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &9096548385034005408
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2770912824113192983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd9129e0a034610428f28dc3a686fccd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Halyard
-  interactionText: '[E] Lower/Raise the sail'
-  sailHandler: {fileID: 6757018204344264483}
 --- !u!4 &2947487842691432200 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8219413304955799849, guid: edf57a80da6b6ad40a28578e13343ee9, type: 3}

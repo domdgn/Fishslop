@@ -1,12 +1,15 @@
 using Mirror;
+using UnityEditor;
 using UnityEngine;
 
 namespace FishSlop
 {
     public class Halyard : MonoBehaviour, IInteractable
     {
-        public string interactionText = "{INTERACT} Lower/Raise the sail";
+        public string interactionText = "Sail";
         public SailHandler sailHandler;
+        [SerializeField] private InteractionModes interactionMode = InteractionModes.Toggle;
+        public InteractionModes GetInteractionMode() => interactionMode;
         public void OnInteractEnd(Transform interactor)
         {
             throw new System.NotImplementedException();
@@ -39,9 +42,14 @@ namespace FishSlop
             return identity;
         }
 
-        void Update()
+        public void OnPrimaryInteract(Transform interactor)
         {
+            throw new System.NotImplementedException();
+        }
 
+        public void OnSecondaryInteract(Transform interactor)
+        {
+            throw new System.NotImplementedException();
         }
     }
 }

@@ -5,7 +5,10 @@ namespace FishSlop
 {
     public class ShipWheel : MonoBehaviour, IInteractable
     {
-        public string interactionText = "{INTERACT} Helm ship";
+        public string interactionText = "Helm";
+
+        [SerializeField] private InteractionModes interactionMode = InteractionModes.Toggle;
+        public InteractionModes GetInteractionMode() => interactionMode;
         public void OnInteractEnd(Transform interactor)
         {
             throw new System.NotImplementedException();
@@ -57,6 +60,16 @@ namespace FishSlop
         void Update()
         {
 
+        }
+
+        public void OnPrimaryInteract(Transform interactor)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void OnSecondaryInteract(Transform interactor)
+        {
+            throw new System.NotImplementedException();
         }
     }
 }

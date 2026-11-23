@@ -17,6 +17,8 @@ namespace FishSlop
 
         private PlayerMovementHandler movement;
 
+        public Vector3 GetForwardLookDir() => cameraPivot != null ? cameraPivot.forward : transform.forward;
+
         private void Awake()
         {
             movement = GetComponent<PlayerMovementHandler>();

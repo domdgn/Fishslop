@@ -6,10 +6,13 @@ namespace FishSlop
 {
     public class EventInteractable : MonoBehaviour, IInteractable
     {
-        public string interactionText = "{INTERACT} Interactable";
+        public string interactionText = "Interactable";
 
         public UnityEvent onInteractStart;
         public UnityEvent onInteractEnd;
+
+        [SerializeField] private InteractionModes interactionMode = InteractionModes.Toggle;
+        public InteractionModes GetInteractionMode() => interactionMode;
         public void OnInteractEnd(Transform interactor)
         {
             onInteractEnd?.Invoke();
@@ -21,6 +24,16 @@ namespace FishSlop
         }
 
         public void OnLookAt(Transform interactor)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void OnPrimaryInteract(Transform interactor)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void OnSecondaryInteract(Transform interactor)
         {
             throw new System.NotImplementedException();
         }
@@ -44,11 +57,6 @@ namespace FishSlop
             }
 
             return identity;
-        }
-
-        void Update()
-        {
-
         }
     }
 }

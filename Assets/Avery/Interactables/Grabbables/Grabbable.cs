@@ -5,9 +5,13 @@ namespace FishSlop
 {
     public class Grabbable : NetworkBehaviour, IInteractable
     {
+        [SerializeField] private string propName;
+        [SerializeField] private InteractionModes interactionMode = InteractionModes.Grab;
+        [SerializeField] private bool canBeThrown = true;   
         [SerializeField] private float followStrength = 15f;
         [SerializeField] private float maxSpeed = 12f;
         [SerializeField] private float holdDistance = 1.5f;
+        [SerializeField] private float throwForce = 10f;
         [SerializeField] private Vector3 rotateOffset = Vector3.zero;
 
         [SyncVar(hook = nameof(OnHolderChanged))]
@@ -18,10 +22,14 @@ namespace FishSlop
         private Rigidbody rb;
         private Collider[] cols;
 
+        public InteractionModes GetInteractionMode() => interactionMode;
+
         private void Awake()
         {
             rb = GetComponent<Rigidbody>();
             cols = GetComponentsInChildren<Collider>();
+
+            if (propName == null || propName == "") propName = gameObject.name;
         }
 
         [Server]
@@ -87,13 +95,29 @@ namespace FishSlop
 
         public void OnInteractEnd(Transform interactor) { }
         public void OnLookAt(Transform interactor) { }
-
-        public string GetInteractionText()
+        public void OnPrimaryInteract(Transform interactor)
         {
-            if (!IsHeld) return "{INTERACT} Pick up";
-            if (holder == NetworkClient.localPlayer) return "{INTERACT} Drop";
-            return "";
+            var pg = interactor.GetComponent<PlayerGrab>();
+            if (pg == null) return;
+
+            if (holder != pg.netIdentity) return;
+
+            if (canBeThrown) Throw(interactor, pg);
         }
+
+        private void Throw(Transform interactor, PlayerGrab pg)
+        {
+            pg.Drop();
+            Vector3 throwDir = interactor.GetComponent<PlayerLookHandler>().GetForwardLookDir();
+            rb.linearVelocity = throwDir.normalized * throwForce;
+        }
+
+        public void OnSecondaryInteract(Transform interactor)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public string GetInteractionText() => propName;
 
         public NetworkIdentity GetNetworkIdentity() => netIdentity;
     }
